@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Great+Vibes&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --color-ink: #2c241b;
+    --color-sepia-light: #fdfbf7;
+    --color-sepia-dark: #e8e4d9;
+    --color-leather: #3e2723;
+    --color-accent: #8d6e63;
+}
+
+body {
+    background-color: #2a2a2a;
+    /* Dark wooden desk background feeling */
+    color: var(--color-ink);
+    font-family: 'Libre Baskerville', serif;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Vintage Paper Texture */
+.bg-paper {
+    background-color: var(--color-sepia-light);
+    background-image: url('/assets/paper-texture.png');
+    background-size: cover;
+    background-blend-mode: multiply;
+}
+
+/* Leather Spine */
+.bg-leather {
+    background-color: var(--color-leather);
+    background-image: url('/assets/leather-spine.png');
+    background-size: cover;
+    box-shadow: inset -5px 0 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #a1887f;
+    border-radius: 3px;
+}
+
+@layer utilities {
+    .text-handwriting {
+        font-family: 'Great Vibes', cursive;
+    }
+
+    .shadow-page-center {
+        box-shadow: inset 20px 0 30px -10px rgba(0, 0, 0, 0.1), inset -20px 0 30px -10px rgba(0, 0, 0, 0.1);
+    }
+
+    .shadow-book {
+        box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+}
+
+/* Components */
+.journal-input {
+    @apply bg-transparent border-b-2 border-stone-300 focus:border-stone-500 outline-none px-2 py-1 transition-colors;
+}
+
+.vintage-btn {
+    @apply px-4 py-2 border border-stone-400 rounded hover:bg-stone-100/50 transition-all font-serif italic text-stone-800;
+}
